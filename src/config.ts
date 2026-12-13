@@ -1,0 +1,128 @@
+export const config = {
+  colors: {
+    background: '#dce8f1',
+    table: '#d1e0ee',
+    paper: '#f4f7fb',
+    ink: '#2c4058',
+    text: '#192c44',
+    muted: '#3f566e',
+    accent: '#24557e',
+    shell: '#4d87b2',
+    shellDye: '#275f9b',
+    inkDye: '#293f70',
+    glass: '#e9f3fc',
+    shellClear: '#eef5fc',
+    liquidHighlight: '#6f9bc0',
+    panel: '#edf4fa',
+    key: '#e8f6ff',
+    fill: '#c5dcf6',
+    ambientGround: '#9bafc3',
+    water: '#dfedfa',
+  },
+  copy: {
+    title: '缓释胶囊',
+    titleEnglish: 'A Capsule for Your Thoughts',
+    writing: '有什么心事，想让它慢慢消散？',
+    writeAction: '写在纸上',
+    tooLong: '纸条最多可写九行。',
+    placeholder: '在这里写下你的心事…',
+    privacy: '文字只留在此页，随水一同消散。',
+    rolling: '从纸边开始，把心事轻轻卷起。',
+    inserting: '把纸卷轻轻放进透明外壳。',
+    sealing: '让淡蓝色外壳与另一半合拢。',
+    dropping: '现在，可以慢慢放下了。',
+    dissolving: '看它慢慢舒展，慢慢消散。',
+    stillness: '心事不必顷刻消失，也可以慢慢释怀。',
+    actions: {
+      ROLLING: '卷起纸条',
+      INSERTING: '放入胶囊',
+      SEALING: '合拢胶囊',
+      DROPPING: '投入水中',
+      STILLNESS: '再封装一颗心事。',
+    },
+    hints: {
+      ROLLING: '拖动纸条右缘，或轻点此处。',
+      INSERTING: '拖动纸卷，或轻点此处。',
+      SEALING: '拖动蓝色外壳，或轻点此处。',
+      DROPPING: '拖到水面上方再松手。',
+    },
+    fallback: '这场体验需要支持 WebGL 2 的浏览器。请开启硬件加速，或换用支持 WebGL 2 的浏览器。',
+  },
+  paper: {
+    maxLength: 160,
+    maxRows: 9,
+    width: 3.65,
+    height: 1.72,
+    editorWidth: 420,
+    editorHeight: 198,
+    inset: 29,
+    fontSize: 22,
+    lineHeight: 29,
+    font: '"Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif',
+  },
+  duration: {
+    dissolve: 15,
+    roll: 0.95,
+    insert: 0.92,
+    seal: 0.78,
+    prepareDrop: 0.8,
+  },
+  dissolve: {
+    shellStart: 0.07,
+    shellEnd: 0.45,
+    unfoldStart: 0.21,
+    unfoldEnd: 0.46,
+    inkStart: 0.46,
+    inkEnd: 0.76,
+    fibersStart: 0.65,
+    fibersEnd: 0.88,
+    clearStart: 0.76,
+  },
+  camera: {
+    distance: 10,
+    transitionSpeed: 2.4,
+    desktop: {
+      table: { x: -1.85, y: 1.08, z: 0, size: 6.6, lift: 3.4 },
+      assembly: { x: -1.2, y: 0.62, z: 0.2, size: 5.15, lift: 2.7 },
+      water: { x: -0.45, y: 1.64, z: -0.08, size: 5.05, lift: 1.9 },
+    },
+    portrait: {
+      table: { x: 0.07, y: 1.35, z: 0, size: 7.9, lift: 4.65 },
+      assembly: { x: 0, y: 1.02, z: 0.45, size: 6.9, lift: 3.2 },
+      water: { x: 0.05, y: 1.80, z: 0, size: 6.5, lift: 1.8 },
+    },
+    portraitAspect: 0.93,
+    reducedMotionQuery: '(prefers-reduced-motion: reduce)',
+  },
+  glass: { radius: 1.38, height: 2.72, surface: 1.99 },
+  capsule: { radius: 0.24, halfLength: 0.69 },
+  fluid: {
+    desktopResolution: 224,
+    mobileResolution: 128,
+    minimumResolution: 96,
+    pressureIterations: 12,
+    mobilePressureIterations: 8,
+    vorticity: 11.4,
+    velocityRetention: 0.978,
+    dyeRetention: 0.993,
+    dyeGain: 2.55,
+    timeStep: 1 / 60,
+    peakOpacity: 0.9,
+  },
+  audio: {
+    musicPath: '',
+    initialVolume: 0.45,
+    musicGain: 0.58,
+    // Timings are in seconds from playback start. See README for cue names.
+    cues: {} as Record<string, number>,
+  },
+}
+
+export const clamp = (v: number, min = 0, max = 1) => Math.max(min, Math.min(max, v))
+export const smooth = (a: number, b: number, v: number) => {
+  const t = clamp((v - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
+export const damp = (value: number, target: number, speed: number, dt: number) =>
+  value + (target - value) * (1 - Math.exp(-speed * dt))
+export const inkFont = (size: number) => `${size}px ${config.paper.font}`
